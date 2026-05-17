@@ -1,26 +1,76 @@
     import axios from 'axios';
 
     const api = axios.create({
-    baseURL: process.env.REACT_APP_API_URL || 'https://prodesk-capstone-project-vitalsync.onrender.com/api'
-    //timeout: 15000,
+    baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+    });
+
+    api.interceptors.request.use((config) => {
+    const token = localStorage.getItem('vitalsync_token');
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
     });
 
     api.interceptors.response.use(
     (response) => response,
     (error) => {
-        const isAuthRoute = error.config?.url?.includes('/auth/');
-        if (error.response?.status === 401 && !isAuthRoute) {
-        // Sirf agar /auth/me fail kare tab logout karo
         const url = error.config?.url || '';
-        if (url.includes('/auth/me') || url.includes('/auth/login')) {
-            localStorage.removeItem('vitalsync_token');
-            localStorage.removeItem('vitalsync_user');
-            window.location.href = '/login';
+        
+        // Sirf /auth/me fail hone par logout karo
+        // Doctors ya stats 401 par logout MAT karo
+        if (error.response?.status === 401 && url.includes('/auth/me')) {
+        localStorage.removeItem('vitalsync_token');
+        localStorage.removeItem('vitalsync_user');
+        window.location.href = '/login';
         }
-        }
+        
         return Promise.reject(error);
     }
     );
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    // import axios from 'axios';
+
+    // const api = axios.create({
+    // baseURL: process.env.REACT_APP_API_URL || 'https://prodesk-capstone-project-vitalsync.onrender.com/api'
+    // //timeout: 15000,
+    // });
+
+    // api.interceptors.response.use(
+    // (response) => response,
+    // (error) => {
+    //     const isAuthRoute = error.config?.url?.includes('/auth/');
+    //     if (error.response?.status === 401 && !isAuthRoute) {
+    //     // Sirf agar /auth/me fail kare tab logout karo
+    //     const url = error.config?.url || '';
+    //     if (url.includes('/auth/me') || url.includes('/auth/login')) {
+    //         localStorage.removeItem('vitalsync_token');
+    //         localStorage.removeItem('vitalsync_user');
+    //         window.location.href = '/login';
+    //     }
+    //     }
+    //     return Promise.reject(error);
+    // }
+    // );
     //     api.interceptors.request.use((config) => {
     // const token = localStorage.getItem('vitalsync_token');
     // if (token) {

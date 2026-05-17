@@ -43,6 +43,7 @@ app.use(express.json());
     app.use('/api/ai/suggest', aiLimiter);
     app.use('/api/ai', require('./routes/ai.routes'));
     app.use('/api/patients', require('./routes/patient.routes'));
+    app.use('/api/doctors', require('./routes/doctor.routes'));
     // Database connection
     mongoose.connect(process.env.MONGODB_URI)
     // .then(() => console.log('MongoDB connected successfully'))
