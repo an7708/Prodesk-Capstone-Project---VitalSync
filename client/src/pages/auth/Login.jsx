@@ -57,42 +57,69 @@
 //     }
 // };
 
+// const onSubmit = async (data) => {
+//     setServerError('');
+    
+//     try {
+//         console.log("Login Request Sending:", { email: data.email, role });
+
+//         const res = await api.post('/auth/login', { 
+//             email: data.email, 
+//             password: data.password, 
+//             role 
+//         });
+
+//         console.log("Login Success Response:", res.data);
+
+//         login(res.data.user, res.data.token);
+        
+//             setTimeout(() => {
+//             const userRole = res.data.user.role || role;
+//             navigate(`/${userRole}/dashboard`);
+//             }, 300);
+
+//         navigate(`/${res.data.user.role}/dashboard`);
+
+//     } catch (err) {
+//         console.error("Full Login Error:", err);
+//         console.error("Response Data:", err.response?.data);
+//         console.error("Status Code:", err.response?.status);
+
+//         const errorMsg = err.response?.data?.message 
+//                         || err.response?.data?.error 
+//                         || err.message 
+//                         || 'Login failed. Please try again.';
+
+//         setServerError(errorMsg);
+//     }
+// };
+
 const onSubmit = async (data) => {
     setServerError('');
-    
-    try {
-        console.log("Login Request Sending:", { email: data.email, role });
+    console.log("🔄 Login attempt started");
 
+    try {
         const res = await api.post('/auth/login', { 
             email: data.email, 
             password: data.password, 
             role 
         });
 
-        console.log("Login Success Response:", res.data);
+        console.log("Login Successful Response:", res.data);
 
         login(res.data.user, res.data.token);
         
-            setTimeout(() => {
-            const userRole = res.data.user.role || role;
-            navigate(`/${userRole}/dashboard`);
-            }, 300);
-            
-        navigate(`/${res.data.user.role}/dashboard`);
+        const userRole = res.data.user?.role || role;
+        console.log("Navigating to:", `/${userRole}/dashboard`);
+        
+        navigate(`/${userRole}/dashboard`);
 
     } catch (err) {
-        console.error("Full Login Error:", err);
-        console.error("Response Data:", err.response?.data);
-        console.error("Status Code:", err.response?.status);
-
-        const errorMsg = err.response?.data?.message 
-                        || err.response?.data?.error 
-                        || err.message 
-                        || 'Login failed. Please try again.';
-
-        setServerError(errorMsg);
+        console.error(" Login Failed:", err.response?.data || err);
+        setServerError(err.response?.data?.message || 'Login failed');
     }
 };
+
     return (
         <div style={{ minHeight: '100vh', background: '#F0FDF9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ background: '#fff', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '40px 36px', width: '100%', maxWidth: '420px' }}>

@@ -4,27 +4,110 @@
     baseURL: process.env.REACT_APP_API_URL || 'https://prodesk-capstone-project-vitalsync.onrender.com/api'
     //timeout: 15000,
     });
-    
+
     api.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response?.status === 401) {
-        
-        // Important: Login request pe 401 aaye toh mat logout karo
-        const requestUrl = error.config?.url || '';
-        if (requestUrl.includes('/login') || requestUrl.includes('/auth/login')) {
-            return Promise.reject(error);
+        const isAuthRoute = error.config?.url?.includes('/auth/');
+        if (error.response?.status === 401 && !isAuthRoute) {
+        // Sirf agar /auth/me fail kare tab logout karo
+        const url = error.config?.url || '';
+        if (url.includes('/auth/me') || url.includes('/auth/login')) {
+            localStorage.removeItem('vitalsync_token');
+            localStorage.removeItem('vitalsync_user');
+            window.location.href = '/login';
         }
-
-        // Baaki cases mein hi logout
-        console.log("401 Error - Logging out...");
-        localStorage.removeItem('vitalsync_token');
-        localStorage.removeItem('vitalsync_user');
-        window.location.href = '/login';
         }
         return Promise.reject(error);
     }
     );
+    //     api.interceptors.request.use((config) => {
+    // const token = localStorage.getItem('vitalsync_token');
+    // if (token) {
+    //     config.headers.Authorization = `Bearer ${token}`;
+    // }
+    // return config;
+    // });
+
+    // api.interceptors.response.use(
+    // (response) => response,
+    // (error) => {
+    //     if (error.response?.status === 401) {
+    //     localStorage.removeItem('vitalsync_token');
+    //     localStorage.removeItem('vitalsync_user');
+    //     window.location.href = '/login';
+    //     }
+    //     return Promise.reject(error);
+    // }
+    // );
+
+
+    // api.interceptors.response.use(
+    // (response) => response,
+    // (error) => {
+    //     if (error.response?.status === 401) {
+    //     const url = error.config?.url || '';
+
+    //     // Inme se koi bhi ho toh logout mat karo
+    //     if (url.includes('/login') || 
+    //         url.includes('/auth') || 
+    //         url.includes('/me') || 
+    //         url.includes('/profile')) {
+    //         console.log("Auth related 401 - ignoring logout");
+    //         return Promise.reject(error);
+    //     }
+
+    //     console.log("Unauthorized - Logging out");
+    //     localStorage.removeItem('vitalsync_token');
+    //     localStorage.removeItem('vitalsync_user');
+    //     window.location.href = '/login';
+    //     }
+    //     return Promise.reject(error);
+    // }
+    // );
+    // api.interceptors.response.use(
+    // (response) => response,
+    // (error) => {
+    //     console.log("🚨 Interceptor Caught Error:", error.response?.status, error.config?.url);
+
+    //     if (error.response?.status === 401) {
+    //     const url = error.config?.url || '';
+        
+        
+    //     if (url.includes('/login') || url.includes('/auth/login')) {
+    //         console.log("Login failed - not logging out");
+    //         return Promise.reject(error);
+    //     }
+
+        
+    //     console.log("401 Error - Logging out user");
+    //     localStorage.removeItem('vitalsync_token');
+    //     localStorage.removeItem('vitalsync_user');
+    //     window.location.href = '/login';
+    //     }
+    //     return Promise.reject(error);
+    // }
+    // );
+    // api.interceptors.response.use(
+    // (response) => response,
+    // (error) => {
+    //     if (error.response?.status === 401) {
+        
+    //     // Important: Login request pe 401 aaye toh mat logout karo
+    //     const requestUrl = error.config?.url || '';
+    //     if (requestUrl.includes('/login') || requestUrl.includes('/auth/login')) {
+    //         return Promise.reject(error);
+    //     }
+
+    //     // Baaki cases mein hi logout
+    //     console.log("401 Error - Logging out...");
+    //     localStorage.removeItem('vitalsync_token');
+    //     localStorage.removeItem('vitalsync_user');
+    //     window.location.href = '/login';
+    //     }
+    //     return Promise.reject(error);
+    // }
+    // );
     // api.interceptors.response.use(
     // (response) => response,
     // (error) => {
