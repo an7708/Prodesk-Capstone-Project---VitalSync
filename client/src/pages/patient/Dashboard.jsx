@@ -18,37 +18,61 @@
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     useEffect(() => {
-        const fetchDashboardData = async () => {
+    const fetchDashboardData = async () => {
         try {
-            const doctorsRes = await api.get('/doctors?limit=3').catch(() => ({
-            data: { doctors: [] },
-            }));
-            setDoctors(doctorsRes?.data?.doctors || []);
-            setStats({
-            upcomingAppointments: 0,
-            activePrescriptions: 0,
-            lastVisit: 'No visits yet',
-            lastDoctor: '',
-            });
+        const doctorsRes = await api.get('/doctors?limit=3');
+        setDoctors(doctorsRes?.data?.doctors || []);
         } catch (err) {
-            setDoctors([
+        setDoctors([
             { _id: '1', name: 'Dr. A. Patel', specialty: 'General Physician', availabilityStatus: 'online' },
             { _id: '2', name: 'Dr. S. Rao', specialty: 'Cardiologist', availabilityStatus: 'busy' },
             { _id: '3', name: 'Dr. M. Khan', specialty: 'Neurologist', availabilityStatus: 'offline' },
-            ]);
-            setStats({
+        ]);
+        } finally {
+        setStats({
             upcomingAppointments: 0,
             activePrescriptions: 0,
             lastVisit: 'No visits yet',
             lastDoctor: '',
-            });
-        } finally {
-            setLoading(false);
+        });
+        setLoading(false);
         }
-        };
+    };
 
-        fetchDashboardData();
+    fetchDashboardData();
     }, []);
+    // useEffect(() => {
+    //     const fetchDashboardData = async () => {
+    //     try {
+    //         const doctorsRes = await api.get('/doctors?limit=3').catch(() => ({
+    //         data: { doctors: [] },
+    //         }));
+    //         setDoctors(doctorsRes?.data?.doctors || []);
+    //         setStats({
+    //         upcomingAppointments: 0,
+    //         activePrescriptions: 0,
+    //         lastVisit: 'No visits yet',
+    //         lastDoctor: '',
+    //         });
+    //     } catch (err) {
+    //         setDoctors([
+    //         { _id: '1', name: 'Dr. A. Patel', specialty: 'General Physician', availabilityStatus: 'online' },
+    //         { _id: '2', name: 'Dr. S. Rao', specialty: 'Cardiologist', availabilityStatus: 'busy' },
+    //         { _id: '3', name: 'Dr. M. Khan', specialty: 'Neurologist', availabilityStatus: 'offline' },
+    //         ]);
+    //         setStats({
+    //         upcomingAppointments: 0,
+    //         activePrescriptions: 0,
+    //         lastVisit: 'No visits yet',
+    //         lastDoctor: '',
+    //         });
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    //     };
+
+    //     fetchDashboardData();
+    // }, []);
 
     const statusColor = (s) =>
         s === 'online' ? '#10B981' : s === 'busy' ? '#F59E0B' : '#EF4444';
