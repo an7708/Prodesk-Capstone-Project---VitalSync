@@ -1,42 +1,46 @@
     const jwt = require('jsonwebtoken');
     const User = require('../models/User.model');
 
-    const protect = async (req, res, next) => {
-    let token;
-
-    if (
-        req.headers.authorization &&
-        req.headers.authorization.startsWith('Bearer')
-    ) {
-        token = req.headers.authorization.split(' ')[1];
-    }
-
-    if (!token) {
-        return res.status(401).json({
-        success: false,
-        message: 'Access denied. Please log in to continue.',
-        });
-    }
-
+    const authenticateToken = async (req, res, next) => {
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        const user = await User.findById(decoded.id);
+        const authHeader = req.headers.authorization;
 
-        if (!user || !user.isActive) {
+        if (!authHeader || !authHeader.startsWith('Bearer ')) {
         return res.status(401).json({
             success: false,
-            message: 'User account not found or has been deactivated.',
+            message: 'Access token required'
+        });
+        }
+
+        const token = authHeader.split(' ')[1];
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        const user = await User.findById(decoded.id).select('-password');
+
+        if (!user) {
+        return res.status(401).json({
+            success: false,
+            message: 'User not found'
+        });
+        }
+
+        if (!user.isActive) {
+        return res.status(401).json({
+            success: false,
+            message: 'Account is deactivated'
         });
         }
 
         req.user = user;
         next();
     } catch (error) {
+        console.error("Auth Error:", error.message);
         return res.status(401).json({
         success: false,
-        message: 'Token is invalid or has expired. Please log in again.',
+        message: 'Invalid or expired token. Please login again.'
         });
     }
     };
 
-    module.exports = protect;
+    module.exports = authenticateToken;

@@ -10,7 +10,7 @@
     );
     };
 
-    const register = async (req, res) => {
+    const register = async (req, res, next) => {
     try {
         const { name, email, password, role } = req.body;
 
@@ -35,15 +35,45 @@
             role: user.role,
         },
         });
-    // } catch (error) {
-    //     console.error('Register error:', error);
-    //     res.status(500).json({ success: false, message: error.message });
-    // }
     } catch (error) {
-    logger.error('Register error', { message: error.message });
-    res.status(500).json({ success: false, message: error.message });
+        console.log('Register error:', error.message);
+        res.status(500).json({ success: false, message: error.message });
     }
-    };
+};
+    // const register = async (req, res) => {
+    // try {
+    //     const { name, email, password, role } = req.body;
+
+    //     const existingUser = await User.findOne({ email });
+    //     if (existingUser) {
+    //     return res.status(400).json({
+    //         success: false,
+    //         message: 'An account with this email already exists',
+    //     });
+    //     }
+
+    //     const user = await User.create({ name, email, password, role });
+    //     const token = generateToken(user._id);
+
+    //     res.status(201).json({
+    //     success: true,
+    //     token,
+    //     user: {
+    //         id: user._id,
+    //         name: user.name,
+    //         email: user.email,
+    //         role: user.role,
+    //     },
+    //     });
+    // // } catch (error) {
+    // //     console.error('Register error:', error);
+    // //     res.status(500).json({ success: false, message: error.message });
+    // // }
+    // } catch (error) {
+    // logger.error('Register error', { message: error.message });
+    // res.status(500).json({ success: false, message: error.message });
+    // }
+    // };
 
     const login = async (req, res) => {
     try {

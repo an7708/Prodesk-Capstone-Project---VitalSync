@@ -22,22 +22,50 @@
     });
 
     const onSubmit = async (data) => {
-        setServerError('');
-        try {
+    setServerError('');
+    try {
         const res = await api.post('/auth/register', {
-            name: data.name,
-            email: data.email,
-            password: data.password,
-            role: selectedRole,
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        role: selectedRole,
         });
-        login(res.data.user, res.data.token);
-        navigate(`/${res.data.user.role}/dashboard`);
-        } catch (err) {
+
+        const { token, user } = res.data;
+
+        // Store in localStorage directly — no store function needed
+        localStorage.setItem('vitalsync_token', token);
+        localStorage.setItem('vitalsync_user', JSON.stringify(user));
+
+        // Update zustand store
+        login(user, token);
+
+        // Navigate to dashboard
+        window.location.href = `/${user.role}/dashboard`;
+
+    } catch (err) {
         setServerError(
-            err.response?.data?.message || 'Registration failed. Please try again.'
+        err.response?.data?.message || 'Registration failed. Please try again.'
         );
-        }
-    };
+    }
+};
+    // const onSubmit = async (data) => {
+    //     setServerError('');
+    //     try {
+    //     const res = await api.post('/auth/register', {
+    //         name: data.name,
+    //         email: data.email,
+    //         password: data.password,
+    //         role: selectedRole,
+    //     });
+    //     login(res.data.user, res.data.token);
+    //     navigate(`/${res.data.user.role}/dashboard`);
+    //     } catch (err) {
+    //     setServerError(
+    //         err.response?.data?.message || 'Registration failed. Please try again.'
+    //     );
+    //     }
+    // };
 
     const inputStyle = (hasError) => ({
         width: '100%',
