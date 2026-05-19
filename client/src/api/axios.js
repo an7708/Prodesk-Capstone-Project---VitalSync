@@ -8,13 +8,19 @@
     },
     });
 
-    api.interceptors.request.use((config) => {
-    const token = localStorage.getItem('vitalsync_token');
-    if (token) {
+    api.interceptors.request.use(
+    (config) => {
+        const token = localStorage.getItem('vitalsync_token');
+        if (token) {
         config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-    });
+        console.log("Token added to request:", config.url); 
+        } else {
+        console.log("No token found in localStorage");
+        }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
 
     api.interceptors.response.use(
     (response) => response,
