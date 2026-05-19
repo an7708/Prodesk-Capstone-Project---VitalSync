@@ -1,11 +1,7 @@
-  // server/models/User.model.js — FIXED
-  // Added: specialty, availabilityStatus
-  // Fixed: missing next() call in pre-save hook (causes hang on register)
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 
-  const mongoose = require('mongoose');
-  const bcrypt = require('bcryptjs');
-
-  const userSchema = new mongoose.Schema(
+const userSchema = new mongoose.Schema(
     {
       name: {
         type: String,
@@ -30,8 +26,6 @@
         enum: ['patient', 'doctor'],
         default: 'patient',
       },
-
-      // ✅ ADDED — required for doctor list in BookAppointment
       specialty: {
         type: String,
         default: '',
