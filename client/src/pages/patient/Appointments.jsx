@@ -19,23 +19,24 @@
         const fetchAppointments = async () => {
         try {
             const res = await api.get('/appointments');
-            setAppointments(res.data.appointments);
+            setAppointments(res.data.appointments || res.data || []);
+            setError('');
         } catch (err) {
+            console.error("Appointments Error:", err.response?.status, err.response?.data);
             setError('Failed to load appointments.');
+            if (err.response?.status === 401) {
+                console.log("401 on appointments - ignoring logout");
+            }
         } finally {
             setLoading(false);
         }
-        };
+    };
         fetchAppointments();
     }, []);
 
-    // OPTIMISTIC DELETE — the most important pattern in this milestone
     const handleCancel = async (appointmentId) => {
-        // Step 1: Save the current list in case we need to restore it
         const previousAppointments = appointments;
 
-        // Step 2: Remove from UI immediately — no waiting for the API
-        // This is what makes it feel instant
         setAppointments((prev) =>
         prev.map((a) =>
             a._id === appointmentId ? { ...a, status: 'cancelled' } : a
@@ -43,10 +44,8 @@
         );
 
         try {
-        // Step 3: Make the actual API call in the background
         await api.delete(`/appointments/${appointmentId}`);
         } catch (err) {
-        // Step 4: If the API call fails, restore the original list
         setAppointments(previousAppointments);
         alert('Failed to cancel appointment. Please try again.');
         }

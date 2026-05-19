@@ -15,30 +15,26 @@
     }
     return config;
     });
-    
-
-    // api.interceptors.response.use(
-    // (response) => response,
-    // (error) => {
-    //     if (error.response?.status === 401) {
-    //     console.log('401 on:', error.config?.url);
-    //     }
-    //     return Promise.reject(error);
-    // }
-    // );
 
     api.interceptors.response.use(
     (response) => response,
     (error) => {
-        console.error("API Error:", error.response?.status, error.config?.url);
-        
-        if (error.response?.status === 401) {
+    if (error.response?.status === 401) {
         const url = error.config?.url || '';
-        if (!url.includes('/login')) {
-            localStorage.removeItem('vitalsync_token');
-            localStorage.removeItem('vitalsync_user');
-            window.location.href = '/login';
+
+        if (url.includes('/login') || 
+            url.includes('/auth') || 
+            url.includes('/appointments') || 
+            url.includes('/doctors') ||
+            url.includes('/patients')) {
+            console.log("401 Ignored for:", url);
+            return Promise.reject(error);
         }
+
+        console.log("Logging out due to 401");
+        localStorage.removeItem('vitalsync_token');
+        localStorage.removeItem('vitalsync_user');
+        window.location.href = '/login';
         }
         return Promise.reject(error);
     }
