@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import DoctorSidebar from '../../components/layout/DoctorSidebar';
 import Topbar from '../../components/layout/Topbar';
-import './DoctorSchedule.css';
+import '../../../styles/components/DoctorSchedule.css';
 
 export default function DoctorSchedule() {
     const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);

@@ -6,7 +6,7 @@ import DoctorSidebar from '../../components/layout/DoctorSidebar';
 import Topbar from '../../components/layout/Topbar';
 import StatusBadge from '../../components/shared/StatusBadge';
 import LoadingSpinner from '../../components/shared/LoadingSpinner';
-import './DoctorAppointments.css';
+import '../../styles/components/DoctorAppointments.css';
 
 export default function DoctorAppointments() {
     const { user } = useAuthStore();

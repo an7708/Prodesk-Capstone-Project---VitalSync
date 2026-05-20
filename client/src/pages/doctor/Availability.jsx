@@ -1,6 +1,6 @@
 import DoctorSidebar from '../../components/layout/DoctorSidebar';
 import Topbar from '../../components/layout/Topbar';
-import './DoctorAvailability.css';
+import '../../styles/components/DoctorAvailability.css';
 
 export default function Availability() {
     return (

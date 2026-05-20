@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AvatarCircle from '../shared/AvatarCircle';
 import useAuthStore from '../../store/useAuthStore';
-import './Topbar.css';
+import '../../styles/components/Topbar.css';
+
 
 export default function Topbar({ title, userName }) {
     const [open, setOpen] = useState(false);

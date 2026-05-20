@@ -7,7 +7,7 @@
     import StatCard from '../../components/shared/StatCard';
     import LoadingSpinner from '../../components/shared/LoadingSpinner';
     import AISuggest from '../../components/patient/AISuggest';
-    import './PatientDashboard.css';
+    import '../../styles/components/PatientDashboard.css';
 
     export default function PatientDashboard() {
     const { user } = useAuthStore();

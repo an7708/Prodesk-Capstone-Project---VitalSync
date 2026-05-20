@@ -7,7 +7,7 @@
     import LoadingSpinner from '../../components/shared/LoadingSpinner';
     import useAuthStore from '../../store/useAuthStore';
     import { formatAppointmentDate } from '../../utils/formatDate';
-    import './Appointments.css';
+    import '../../styles/components/Appointments.css';
     
     export default function Appointments() {
     const { user } = useAuthStore();

@@ -4,7 +4,6 @@
     import Topbar from '../../components/layout/Topbar';
     import useAuthStore from '../../store/useAuthStore';
 
-    // Dummy data so page works before backend is ready
     const dummyPrescriptions = [
     { _id: '1', drugName: 'Amoxicillin', dosage: '500mg', frequency: 'Twice daily', startDate: '2025-06-12', endDate: '2025-06-19', instructions: 'Take with food. Avoid alcohol.', refills: 0, doctorId: { name: 'Dr. A. Patel' } },
     { _id: '2', drugName: 'Amlodipine', dosage: '5mg', frequency: 'Once daily', startDate: '2025-03-03', endDate: '2025-09-03', instructions: 'Take at the same time each day.', refills: 2, doctorId: { name: 'Dr. S. Rao' } },

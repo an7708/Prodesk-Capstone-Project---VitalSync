@@ -6,7 +6,7 @@ import DoctorSidebar from '../../components/layout/DoctorSidebar';
 import Topbar from '../../components/layout/Topbar';
 import StatCard from '../../components/shared/StatCard';
 import LoadingSpinner from '../../components/shared/LoadingSpinner';
-import './DoctorDashboard.css';
+import '../../styles/components/DoctorDashboard.css';
 
 export default function DoctorDashboard() {
     const { user } = useAuthStore();

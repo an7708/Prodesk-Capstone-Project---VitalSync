@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import DoctorSidebar from '../../components/layout/DoctorSidebar';
 import Topbar from '../../components/layout/Topbar';
-import './DoctorPatients.css';
+import '../../styles/components/DoctorPatients.css';
 
 export default function Patients() {
     const [patients, setPatients] = useState([]);

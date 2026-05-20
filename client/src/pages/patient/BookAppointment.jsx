@@ -4,7 +4,7 @@ import api from '../../api/axios';
 import PatientSidebar from '../../components/layout/PatientSidebar';
 import Topbar from '../../components/layout/Topbar';
 import useAuthStore from '../../store/useAuthStore';
-import './BookAppointment.css';
+import '../../styles/components/BookAppointment.css';
 
 export default function BookAppointment() {
     const { user } = useAuthStore();

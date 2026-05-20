@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import useAuthStore from '../../store/useAuthStore';
 import AvatarCircle from '../shared/AvatarCircle';
-import './PatientSidebar.css';
+import '../../styles/components/PatientSidebar.css';
 
 const links = [
     { to: '/patient/dashboard', label: 'Dashboard' },
