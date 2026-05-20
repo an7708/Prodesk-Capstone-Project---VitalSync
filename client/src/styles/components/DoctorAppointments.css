@@ -1,0 +1,95 @@
+    /* DoctorAppointments.css */
+
+    .doctor-appointments-container {
+    display: flex;
+    height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    }
+
+    .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    }
+
+    .appointments-content {
+    flex: 1;
+    padding: 24px 28px;
+    overflow-y: auto;
+    background: #F8FAFC;
+    }
+
+    .page-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 20px;
+    }
+
+    .error-message {
+    background: #FEE2E2;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #991B1B;
+    font-size: 13px;
+    margin-bottom: 20px;
+    }
+
+    .empty-state {
+    background: #fff;
+    border: 1px solid #F1F5F9;
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+    color: #94A3B8;
+    }
+
+    .appointments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+    .appointment-card {
+    background: #fff;
+    border: 1px solid #F1F5F9;
+    border-radius: 14px;
+    padding: 16px 18px;
+    }
+
+    .appointment-card.past {
+    opacity: 0.85;
+    }
+
+    .appointment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    }
+
+    .patient-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0F172A;
+    }
+
+    .appointment-time {
+    font-size: 13px;
+    color: #64748B;
+    }
+
+    .appointment-reason {
+    font-size: 13px;
+    color: #94A3B8;
+    margin-top: 4px;
+    }
+
+    .past-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0F172A;
+    margin: 28px 0 12px;
+    }

@@ -1,0 +1,47 @@
+
+.doctor-dashboard-container {
+    display: flex;
+    height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 24px 28px;
+    overflow-y: auto;
+    background: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Section */
+.section h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 12px;
+}
+
+.empty-state {
+    background: #fff;
+    border: 1px solid #F1F5F9;
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+    color: #94A3B8;
+}

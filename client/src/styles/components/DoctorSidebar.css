@@ -1,0 +1,117 @@
+
+.doctor-sidebar {
+    width: 232px;
+    min-width: 232px;
+    background: #fff;
+    border-right: 1px solid #F1F5F9;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 12px;
+    height: 100vh;
+}
+
+/* Logo */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px 24px;
+}
+
+.logo-icon {
+    width: 30px;
+    height: 30px;
+    background: #4F46E5;           /* Doctor theme - Indigo */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.logo-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* Navigation */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748B;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background: #F8FAFC;
+}
+
+.nav-link.active {
+    background: #EEF2FF;           /* Light Indigo for doctor */
+    color: #4F46E5;
+}
+
+/* User Section */
+.sidebar-user {
+    border-top: 1px solid #F1F5F9;
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-details {
+    min-width: 0;
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-role {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.signout-btn {
+    width: 100%;
+    border: 1px solid #E2E8F0;
+    background: transparent;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
+    color: #64748B;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.signout-btn:hover {
+    background: #F8FAFC;
+}
