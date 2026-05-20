@@ -1,0 +1,227 @@
+    .dashboard-container {
+    display: flex;
+    height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    }
+
+    /* Main Content Area */
+    .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    }
+
+    .dashboard-content {
+    flex: 1;
+    padding: 24px 28px;
+    overflow-y: auto;
+    background: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    }
+
+    /* Doctors Section */
+    .doctors-section {
+    margin-top: 10px;
+    }
+
+    .section-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 12px;
+    }
+
+    .doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    }
+
+    .doctor-card {
+    background: #fff;
+    border: 1px solid #F1F5F9;
+    border-radius: 14px;
+    padding: 16px;
+    }
+
+    .doctor-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    }
+
+    .doctor-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: #EEF2FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4F46E5;
+    }
+
+    .doctor-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    }
+
+    .doctor-specialty {
+    font-size: 12px;
+    color: #94A3B8;
+    }
+
+    .availability {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    }
+
+    .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    }
+
+    .book-btn {
+    width: 100%;
+    border: 1.5px solid #0D9488;
+    background: transparent;
+    color: #0D9488;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    }
+
+    .book-btn.disabled {
+    color: #CBD5E1;
+    border-color: #E2E8F0;
+    cursor: not-allowed;
+    }
+
+    /* Upgrade Banner */
+    .upgrade-banner {
+    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .upgrade-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    }
+
+    .upgrade-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 2px;
+    }
+
+    .upgrade-cta {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    }
+
+    /* Floating AI Button */
+    .ai-float-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0D9488, #0F766E);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(13, 148, 136, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    font-size: 22px;
+    transition: transform 0.2s;
+    }
+
+    .ai-float-btn:hover {
+    transform: scale(1.1);
+    }
+
+    /* AI Panel */
+    .ai-panel {
+    position: fixed;
+    bottom: 92px;
+    right: 28px;
+    width: 360px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid #E2E8F0;
+    z-index: 999;
+    overflow: hidden;
+    }
+
+    .ai-panel-header {
+    background: linear-gradient(135deg, #0D9488, #0F766E);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    }
+
+    .ai-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    }
+
+    .ai-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    }
+
+    .ai-subtitle {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+    }
+
+    .ai-panel-content {
+    padding: 16px;
+    }

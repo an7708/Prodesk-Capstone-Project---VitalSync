@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
+import './Register.css';
 
 export default function Register() {
     const [serverError, setServerError] = useState('');
@@ -45,129 +46,85 @@ export default function Register() {
         }
     };
 
-    const inputStyle = {
-        width: '100%',
-        border: '1.5px solid #E2E8F0',
-        borderRadius: '9px',
-        padding: '10px 12px',
-        fontSize: '14px',
-        outline: 'none',
-        boxSizing: 'border-box',
-        fontFamily: 'DM Sans, sans-serif',
-    };
-
-    return (
-        <div style={{ minHeight: '100vh', background: '#F0FDF9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-        <div style={{ background: '#fff', borderRadius: '16px', border: '1px solid #E2E8F0', padding: '40px 36px', width: '100%', maxWidth: '420px' }}>
-
-            <div style={{ fontSize: '22px', fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>
-            Create account
-            </div>
-            <div style={{ fontSize: '14px', color: '#64748B', marginBottom: '28px' }}>
-            Join VitalSync today
-            </div>
+    return(
+    <div className="register-container">
+        <div className="register-card">
+            <h1 className="register-title">Create account</h1>
+            <p className="register-subtitle">Join VitalSync today</p>
 
             {serverError && (
-            <div style={{ background: '#FEE2E2', border: '1px solid #FECACA', borderRadius: '8px', padding: '10px 14px', fontSize: '13px', color: '#991B1B', marginBottom: '16px' }}>
-                {serverError}
-            </div>
+                <div className="error-message">
+                    {serverError}
+                </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
-            {['patient', 'doctor'].map((r) => (
+            <div className="role-buttons">
+                {['patient', 'doctor'].map((r) => (
+                    <button
+                        key={r}
+                        type="button"
+                        onClick={() => setSelectedRole(r)}
+                        className={`role-btn ${selectedRole === r ? 'active' : ''}`}
+                    >
+                        {r.charAt(0).toUpperCase() + r.slice(1)}
+                    </button>
+                ))}
+            </div>
+
+            <form onSubmit={handleSubmit} className="register-form">
+                <div className="form-group">
+                    <label className="form-label">Full name</label>
+                    <input
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your full name"
+                        required
+                        className="form-input"
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label className="form-label">Email address</label>
+                    <input
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="you@example.com"
+                        required
+                        className="form-input"
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label className="form-label">Password</label>
+                    <input
+                        name="password"
+                        type="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="Minimum 6 characters"
+                        required
+                        minLength={6}
+                        className="form-input"
+                    />
+                </div>
+
                 <button
-                key={r}
-                type="button"
-                onClick={() => setSelectedRole(r)}
-                style={{
-                    border: selectedRole === r ? '2px solid #0D9488' : '1.5px solid #E2E8F0',
-                    background: selectedRole === r ? '#F0FDF9' : '#fff',
-                    borderRadius: '10px',
-                    padding: '14px 12px',
-                    cursor: 'pointer',
-                    textAlign: 'center',
-                    fontFamily: 'DM Sans, sans-serif',
-                    fontSize: '13px',
-                    fontWeight: '600',
-                    color: selectedRole === r ? '#065F46' : '#0F172A',
-                }}>
-                {r.charAt(0).toUpperCase() + r.slice(1)}
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="submit-btn"
+                >
+                    {isSubmitting ? 'Creating account...' : 'Create account'}
                 </button>
-            ))}
-            </div>
-
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div>
-                <label style={{ fontSize: '12px', fontWeight: '500', color: '#475569', display: 'block', marginBottom: '6px' }}>
-                Full name
-                </label>
-                <input
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Your full name"
-                required
-                style={inputStyle}
-                />
-            </div>
-
-            <div>
-                <label style={{ fontSize: '12px', fontWeight: '500', color: '#475569', display: 'block', marginBottom: '6px' }}>
-                Email address
-                </label>
-                <input
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="you@example.com"
-                required
-                style={inputStyle}
-                />
-            </div>
-
-            <div>
-                <label style={{ fontSize: '12px', fontWeight: '500', color: '#475569', display: 'block', marginBottom: '6px' }}>
-                Password
-                </label>
-                <input
-                name="password"
-                type="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Minimum 6 characters"
-                required
-                minLength={6}
-                style={inputStyle}
-                />
-            </div>
-
-            <button
-                type="submit"
-                disabled={isSubmitting}
-                style={{
-                background: '#0D9488',
-                color: '#fff',
-                border: 'none',
-                borderRadius: '10px',
-                padding: '13px',
-                fontSize: '15px',
-                fontWeight: '600',
-                cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                opacity: isSubmitting ? 0.7 : 1,
-                fontFamily: 'DM Sans, sans-serif',
-                }}>
-                {isSubmitting ? 'Creating account...' : 'Create account'}
-            </button>
             </form>
 
-            <p style={{ textAlign: 'center', fontSize: '13px', color: '#64748B', marginTop: '20px' }}>
-            Already have an account?{' '}
-            <Link to="/login" style={{ color: '#0D9488', fontWeight: '500', textDecoration: 'none' }}>
-                Sign in
-            </Link>
+            <p className="login-link">
+                Already have an account?{' '}
+                <Link to="/login">Sign in</Link>
             </p>
         </div>
-        </div>
-    );
+    </div>
+);
 }
