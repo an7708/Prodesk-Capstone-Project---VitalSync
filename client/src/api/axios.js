@@ -2,7 +2,7 @@
 
     const api = axios.create({
     baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
-    timeout: 15000,
+    //timeout: 15000,
     headers: {
         'Content-Type': 'application/json',
     },
@@ -13,9 +13,9 @@
         const token = localStorage.getItem('vitalsync_token');
         if (token) {
         config.headers.Authorization = `Bearer ${token}`;
-        console.log("Token added to request:", config.url); 
+        console.log(`Token Attached → ${config.url}`); 
         } else {
-        console.log("No token found in localStorage");
+        console.log(`No token found for ${config.url}`);
         }
         return config;
     },
