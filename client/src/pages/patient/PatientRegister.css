@@ -1,0 +1,76 @@
+    .register-container {
+    min-height: 100vh;
+    background: #F0FDF9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    }
+
+    .register-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    }
+
+    .register-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 4px;
+    }
+
+    .register-subtitle {
+    font-size: 14px;
+    color: #64748B;
+    margin-bottom: 28px;
+    }
+
+    .register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    }
+
+    .form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+    display: block;
+    margin-bottom: 6px;
+    }
+
+    .form-input {
+    width: 100%;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+    }
+
+    .submit-btn {
+    background: #4F46E5;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    }
+
+    .login-link {
+    text-align: center;
+    font-size: 13px;
+    color: #64748B;
+    margin-top: 20px;
+    }
+
+    .login-link a {
+    color: #4F46E5;
+    font-weight: 500;
+    }
