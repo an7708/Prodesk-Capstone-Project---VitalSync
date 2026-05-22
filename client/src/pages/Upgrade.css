@@ -1,0 +1,177 @@
+    .upgrade-page {
+    min-height: 100vh;
+    background: #F0FDF9;
+    padding: 60px 24px;
+    font-family: 'DM Sans', sans-serif;
+    }
+
+    .upgrade-container {
+    max-width: 800px;
+    margin: 0 auto;
+    }
+
+    .upgrade-back-btn {
+    background: none;
+    border: none;
+    color: #64748B;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 32px;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    }
+
+    .upgrade-header {
+    text-align: center;
+    margin-bottom: 48px;
+    }
+
+    .upgrade-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 8px;
+    }
+
+    .upgrade-subtitle {
+    font-size: 16px;
+    color: #64748B;
+    }
+
+    .upgrade-error {
+    background: #FEE2E2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #991B1B;
+    font-size: 14px;
+    margin-bottom: 24px;
+    text-align: center;
+    }
+
+    .upgrade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    }
+
+    .upgrade-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    }
+
+    .upgrade-card.featured {
+    border: 2px solid #0D9488;
+    }
+
+    .upgrade-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0D9488;
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    }
+
+    .upgrade-plan-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 4px;
+    }
+
+    .upgrade-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    }
+
+    .upgrade-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0D9488;
+    }
+
+    .upgrade-period {
+    font-size: 14px;
+    color: #94A3B8;
+    }
+
+    .upgrade-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+    .upgrade-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #475569;
+    }
+
+    .upgrade-feature-tick {
+    color: #0D9488;
+    font-weight: 700;
+    flex-shrink: 0;
+    }
+
+    .upgrade-btn {
+    border: 2px solid #0D9488;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: auto;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+    }
+
+    .upgrade-btn.primary {
+    background: #0D9488;
+    color: #fff;
+    cursor: pointer;
+    }
+
+    .upgrade-btn.secondary {
+    background: transparent;
+    color: #0D9488;
+    cursor: pointer;
+    }
+
+    .upgrade-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    }
+
+    .upgrade-footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 13px;
+    color: #94A3B8;
+    }
+
+    @media (max-width: 767px) {
+    .upgrade-page {
+        padding: 32px 16px;
+    }
+
+    .upgrade-grid {
+        grid-template-columns: 1fr;
+    }
+    }

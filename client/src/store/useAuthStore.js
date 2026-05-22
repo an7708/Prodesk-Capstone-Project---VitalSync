@@ -1,4 +1,3 @@
-
     import { create } from 'zustand';
     import { persist } from 'zustand/middleware';
 
@@ -24,8 +23,7 @@
         setHasHydrated: (state) => set({ _hasHydrated: state }),
         }),
         {
-        name: 'vitalsync-auth', // single localStorage key, managed by persist
-        // Only persist what we need — keeps storage lean
+        name: 'vitalsync-auth',
         partialize: (state) => ({
             user: state.user,
             token: state.token,
